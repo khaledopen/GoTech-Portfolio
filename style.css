@@ -151,6 +151,7 @@ img {
     box-shadow: var(--glow-shadow);
     position: relative;
     z-index: 1;
+    overflow: hidden;
 }
 
 .btn-primary::before {
@@ -165,6 +166,29 @@ img {
     z-index: -1;
     opacity: 0;
     transition: opacity var(--transition-medium);
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -110%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(30deg);
+    transition: left 0.6s ease;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.btn-primary:hover::after {
+    left: 150%;
 }
 
 .btn-primary:hover::before {
@@ -228,6 +252,7 @@ img {
     z-index: 999;
     opacity: 0;
     visibility: hidden;
+    transform: scale(0.7) translateY(15px);
     transition: all var(--transition-medium);
     box-shadow: var(--card-shadow);
 }
@@ -235,12 +260,13 @@ img {
 .back-to-top.visible {
     opacity: 1;
     visibility: visible;
+    transform: scale(1) translateY(0);
 }
 
 .back-to-top:hover {
     background: var(--primary);
     border-color: var(--primary);
-    transform: translateY(-5px);
+    transform: scale(1.05) translateY(-5px);
     box-shadow: var(--glow-shadow);
 }
 
@@ -377,6 +403,7 @@ img {
     width: 400px;
     height: 400px;
     background: var(--primary);
+    animation: float-shape-1 25s ease-in-out infinite alternate;
 }
 
 .shape-2 {
@@ -385,6 +412,7 @@ img {
     width: 350px;
     height: 350px;
     background: var(--accent);
+    animation: float-shape-2 20s ease-in-out infinite alternate;
 }
 
 .hero-content {
@@ -644,6 +672,10 @@ img {
     box-shadow: 0 0 15px var(--primary);
 }
 
+.service-card:hover .service-icon i {
+    animation: icon-float 1.2s ease-in-out infinite alternate;
+}
+
 .service-card h3 {
     font-family: var(--font-heading);
     font-size: 1.5rem;
@@ -795,6 +827,14 @@ img {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    transform: translateY(-15px);
+    opacity: 0;
+    transition: transform var(--transition-medium), opacity var(--transition-medium);
+}
+
+.project-card:hover .project-tech {
+    transform: translateY(0);
+    opacity: 1;
 }
 
 .project-tech span {
@@ -819,10 +859,17 @@ img {
     color: #fff;
     font-size: 1.1rem;
     box-shadow: var(--glow-shadow);
-    transition: transform var(--transition-medium);
+    transform: translateY(15px);
+    opacity: 0;
+    transition: transform var(--transition-medium), opacity var(--transition-medium), background var(--transition-medium);
 }
 
-.project-link-btn:hover {
+.project-card:hover .project-link-btn {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.project-card:hover .project-link-btn:hover {
     transform: scale(1.1) rotate(45deg);
 }
 
@@ -872,6 +919,19 @@ img {
     width: 2px;
     background: linear-gradient(to bottom, var(--primary) 0%, var(--accent) 50%, var(--bg-main) 100%);
     z-index: 1;
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.methodology-timeline.active::before {
+    transform: scaleY(1);
+}
+
+.methodology-timeline.scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
 }
 
 .timeline-item {
@@ -1261,9 +1321,21 @@ img {
     transition: opacity var(--transition-slow), transform var(--transition-slow);
 }
 
+.scroll-reveal.reveal-left {
+    transform: translateX(-40px);
+}
+
+.scroll-reveal.reveal-right {
+    transform: translateX(40px);
+}
+
+.scroll-reveal.reveal-scale {
+    transform: translateY(0) scale(0.94);
+}
+
 .scroll-reveal.active {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) translateX(0) scale(1);
 }
 
 /* Delay for Grid Cards loading */
@@ -1286,6 +1358,25 @@ img {
 @keyframes scaleIn {
     0% { transform: scale(0.8); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float-shape-1 {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -40px) scale(1.08); }
+    66% { transform: translate(-20px, 20px) scale(0.96); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes float-shape-2 {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-30px, 30px) scale(0.92); }
+    66% { transform: translate(20px, -20px) scale(1.04); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes icon-float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-6px); }
 }
 
 .animate-float {
@@ -1397,6 +1488,23 @@ img {
         gap: 2rem;
         align-items: center;
     }
+    
+    .nav-menu ul li {
+        opacity: 0;
+        transform: translateY(15px);
+        transition: opacity var(--transition-medium), transform var(--transition-medium);
+    }
+    
+    .nav-menu.active ul li {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .nav-menu.active ul li:nth-child(1) { transition-delay: 0.1s; }
+    .nav-menu.active ul li:nth-child(2) { transition-delay: 0.16s; }
+    .nav-menu.active ul li:nth-child(3) { transition-delay: 0.22s; }
+    .nav-menu.active ul li:nth-child(4) { transition-delay: 0.28s; }
+    .nav-menu.active ul li:nth-child(5) { transition-delay: 0.34s; }
     
     .nav-link {
         font-size: 1.3rem;
@@ -1530,5 +1638,37 @@ img {
         width: 42px;
         height: 42px;
         font-size: 0.95rem;
+    }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: PREFERS REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: scroll !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+    }
+    
+    .scroll-reveal,
+    .scroll-reveal.reveal-left,
+    .scroll-reveal.reveal-right,
+    .scroll-reveal.reveal-scale {
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+    }
+    
+    .animate-float,
+    .shape-1,
+    .shape-2,
+    .service-card:hover .service-icon i {
+        animation: none !important;
+        transform: none !important;
     }
 }
