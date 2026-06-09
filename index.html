@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GoTech - Agence digitale spécialisée dans la conception d'applications mobiles, sites web, SaaS et logiciels d'entreprise sur-mesure. Contactez-nous à ktysizi9@gmail.com pour donner vie à vos projets.">
+    <title>GoTech | Solutions Digitales Premium & Logiciels sur-mesure</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Back to top button -->
+    <button id="backToTop" class="back-to-top" aria-label="Retour en haut">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Header / Navbar -->
+    <header class="navbar-container">
+        <div class="navbar-wrapper limit-width">
+            <a href="#" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-cubes-stacked"></i></span>
+                <span class="logo-text">Go<span class="gradient-text">Tech</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#accueil" class="nav-link active">Accueil</a></li>
+                    <li><a href="#solutions" class="nav-link">Solutions</a></li>
+                    <li><a href="#projets" class="nav-link">Projets</a></li>
+                    <li><a href="#methodologie" class="nav-link">Méthodologie</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#contact" class="btn btn-secondary nav-cta">Devis gratuit</a>
+                <button class="mobile-menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="accueil" class="hero-section">
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+            </div>
+            
+            <div class="hero-content limit-width">
+                <div class="hero-text-block">
+                    <div class="hero-badge animate-fade-in">
+                        <span class="badge-icon"><i class="fa-solid fa-bolt"></i></span>
+                        <span class="badge-text">Votre Partenaire Technologique</span>
+                    </div>
+                    <h1 class="hero-title animate-fade-in">
+                        Innovez. Développez.<br>
+                        <span class="gradient-text">Dominez le Digital.</span>
+                    </h1>
+                    <p class="hero-description animate-fade-in">
+                        GoTech transforme vos idées en solutions numériques d'exception. De l'application mobile native au logiciel d'entreprise sur-mesure, nous concevons des produits technologiques performants et scalables.
+                    </p>
+                    <div class="hero-ctas animate-fade-in">
+                        <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Parler à un expert</a>
+                        <a href="#projets" class="btn btn-outline"><i class="fa-solid fa-circle-play"></i> Découvrir nos projets</a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual animate-float">
+                    <div class="hero-glass-card">
+                        <div class="card-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="window-title">GoTech IDE</span>
+                        </div>
+                        <div class="card-body">
+                            <pre class="code-editor"><code><span class="keyword">const</span> startup = <span class="string">"GoTech"</span>;
+<span class="keyword">const</span> services = [
+  <span class="string">"Mobile Apps"</span>, 
+  <span class="string">"Web Applications"</span>, 
+  <span class="string">"Enterprise Software"</span>
+];
+
+<span class="keyword">async function</span> <span class="function">innovate</span>(idea) {
+  <span class="keyword">return</span> <span class="keyword">await</span> buildPremiumProduct(idea);
+}
+
+<span class="comment">// Contact us at ktysizi9@gmail.com</span>
+innovate(<span class="string">"Your Vision"</span>);</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stats-wrapper limit-width">
+                <div class="stat-card">
+                    <div class="stat-num" data-val="50">50+</div>
+                    <div class="stat-label">Projets livrés avec succès</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" data-val="99">99%</div>
+                    <div class="stat-label">Satisfaction client</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" data-val="10">10+</div>
+                    <div class="stat-label">Experts Tech dédiés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" data-val="24">24/7</div>
+                    <div class="stat-label">Support et Maintenance</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions / Services Section -->
+        <section id="solutions" class="solutions-section section-padding">
+            <div class="section-header limit-width">
+                <span class="section-subtitle">Nos Spécialités</span>
+                <h2 class="section-title">Des solutions sur-mesure pour chaque besoin</h2>
+                <p class="section-description">Nous maîtrisons les dernières technologies pour concevoir des produits qui accélèrent votre croissance commerciale et optimisent votre efficacité opérationnelle.</p>
+            </div>
+
+            <div class="solutions-grid limit-width">
+                <!-- Service 1: Mobile Apps -->
+                <div class="service-card scroll-reveal">
+                    <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3>Applications Mobiles</h3>
+                    <p>Développement d'applications natives (iOS & Android) et hybrides (Flutter, React Native). Des interfaces fluides, interactives et conçues pour fidéliser vos utilisateurs.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> Design UX/UI Mobile premium</li>
+                        <li><i class="fa-solid fa-check"></i> Intégration d'APIs & Paiement</li>
+                        <li><i class="fa-solid fa-check"></i> Publication sur l'App Store / Play Store</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2: Web Apps -->
+                <div class="service-card scroll-reveal">
+                    <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>Applications Web / SaaS</h3>
+                    <p>Développement de plateformes web complexes et d'architectures SaaS. Des applications dynamiques, rapides, sécurisées et adaptées à de fortes charges.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> Frontend performant (React/Vite)</li>
+                        <li><i class="fa-solid fa-check"></i> Architectures Cloud scalables</li>
+                        <li><i class="fa-solid fa-check"></i> Temps de chargement optimisé</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3: Sites Web -->
+                <div class="service-card scroll-reveal">
+                    <div class="service-icon"><i class="fa-solid fa-globe"></i></div>
+                    <h3>Sites Web & E-Commerce</h3>
+                    <p>Création de sites vitrines haut de gamme et de plateformes e-commerce à forte conversion. Optimisés pour le SEO, le responsive design et l'expérience utilisateur.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> SEO technique avancé</li>
+                        <li><i class="fa-solid fa-check"></i> Expérience e-commerce fluide</li>
+                        <li><i class="fa-solid fa-check"></i> Panel d'administration intuitif</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4: Logiciels d'Entreprise -->
+                <div class="service-card scroll-reveal">
+                    <div class="service-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3>Logiciels d'Entreprises</h3>
+                    <p>Conception de solutions ERP/CRM, outils collaboratifs internes et logiciels d'automatisation des tâches pour optimiser les processus de votre entreprise.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> Automatisation de workflows</li>
+                        <li><i class="fa-solid fa-check"></i> Reporting et tableaux de bord</li>
+                        <li><i class="fa-solid fa-check"></i> Sécurisation avancée des données</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects / Portfolio Section -->
+        <section id="projets" class="portfolio-section section-padding">
+            <div class="section-header limit-width">
+                <span class="section-subtitle">Nos Réalisations</span>
+                <h2 class="section-title">Les projets dont nous sommes fiers</h2>
+                <p class="section-description">Découvrez un aperçu des applications et plateformes que nous avons créées et déployées avec soin pour nos clients.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="portfolio-filters limit-width">
+                <button class="filter-btn active" data-filter="all">Tout</button>
+                <button class="filter-btn" data-filter="mobile">Applications Mobiles</button>
+                <button class="filter-btn" data-filter="web">Applications Web</button>
+                <button class="filter-btn" data-filter="logiciel">Logiciels & ERP</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="portfolio-grid limit-width">
+                <!-- Project 1: Mobile (PulseFit) -->
+                <div class="project-item scroll-reveal" data-category="mobile">
+                    <div class="project-card">
+                        <div class="project-image-wrapper">
+                            <img src="assets/images/mobile.png" alt="Application Mobile PulseFit" class="project-img">
+                            <div class="project-overlay">
+                                <div class="project-tech">
+                                    <span>Flutter</span>
+                                    <span>Firebase</span>
+                                    <span>Node.js</span>
+                                </div>
+                                <a href="#contact" class="project-link-btn" aria-label="Voir le projet"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Application Mobile</span>
+                            <h3>PulseFit - Tracker de Santé & Sport</h3>
+                            <p>Une application mobile moderne permettant de suivre l'activité physique en temps réel et de recevoir des conseils d'entraînement par IA.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Web / E-Commerce (NovaCart) -->
+                <div class="project-item scroll-reveal" data-category="web">
+                    <div class="project-card">
+                        <div class="project-image-wrapper">
+                            <img src="assets/images/ecommerce.png" alt="Site Web NovaCart" class="project-img">
+                            <div class="project-overlay">
+                                <div class="project-tech">
+                                    <span>React.js</span>
+                                    <span>Tailwind CSS</span>
+                                    <span>Stripe</span>
+                                </div>
+                                <a href="#contact" class="project-link-btn" aria-label="Voir le projet"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Site Web / E-Commerce</span>
+                            <h3>NovaCart - Boutique Tech Minimaliste</h3>
+                            <p>Plateforme e-commerce haut de gamme avec paiement sécurisé, gestion des stocks en temps réel et animations fluides.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Logiciels (ApexCRM) -->
+                <div class="project-item scroll-reveal" data-category="logiciel">
+                    <div class="project-card">
+                        <div class="project-image-wrapper">
+                            <img src="assets/images/dashboard.png" alt="Logiciel ApexCRM" class="project-img">
+                            <div class="project-overlay">
+                                <div class="project-tech">
+                                    <span>React / Next.js</span>
+                                    <span>PostgreSQL</span>
+                                    <span>Charts.js</span>
+                                </div>
+                                <a href="#contact" class="project-link-btn" aria-label="Voir le projet"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Logiciels d'Entreprises</span>
+                            <h3>ApexCRM - Dashboard Financier & Ventes</h3>
+                            <p>Un tableau de bord analytique complet pour piloter l'activité commerciale d'une entreprise de logistique internationale.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Methodology Section -->
+        <section id="methodologie" class="methodology-section section-padding">
+            <div class="section-header limit-width">
+                <span class="section-subtitle">Notre Processus</span>
+                <h2 class="section-title">Comment nous donnons vie à vos projets</h2>
+                <p class="section-description">Notre approche méthodique garantit des résultats rapides, une qualité de code optimale et une satisfaction maximale.</p>
+            </div>
+
+            <div class="methodology-timeline limit-width">
+                <!-- Step 1 -->
+                <div class="timeline-item scroll-reveal">
+                    <div class="timeline-number">01</div>
+                    <div class="timeline-content">
+                        <h3>Analyse & Cadrage</h3>
+                        <p>Nous étudions en profondeur vos objectifs business et les besoins de vos utilisateurs pour rédiger un cahier des charges technique clair.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-item scroll-reveal">
+                    <div class="timeline-number">02</div>
+                    <div class="timeline-content">
+                        <h3>Design UX/UI</h3>
+                        <p>Nos designers conçoivent des maquettes interactives et esthétiques (wireframes puis prototypes haute fidélité) pour valider l'expérience visuelle.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-item scroll-reveal">
+                    <div class="timeline-number">03</div>
+                    <div class="timeline-content">
+                        <h3>Développement & Tests</h3>
+                        <p>Nos développeurs codent avec les technologies les plus robustes selon une méthodologie agile. Des tests continus sont effectués à chaque étape.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="timeline-item scroll-reveal">
+                    <div class="timeline-number">04</div>
+                    <div class="timeline-content">
+                        <h3>Déploiement & Suivi</h3>
+                        <p>Nous lançons votre produit en ligne sur des serveurs sécurisés et assurons un accompagnement post-lancement (maintenance et optimisations).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section section-padding">
+            <div class="contact-wrapper limit-width">
+                <div class="contact-info-panel scroll-reveal">
+                    <span class="section-subtitle">Parlons de vous</span>
+                    <h2>Démarrons votre projet dès aujourd'hui</h2>
+                    <p>Vous avez une idée ou un besoin précis ? Envoyez-nous un message. Notre équipe vous répondra sous 24h avec une proposition sur-mesure.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span class="icon-box"><i class="fa-solid fa-envelope"></i></span>
+                            <div class="item-text">
+                                <span>Email direct</span>
+                                <a href="mailto:ktysizi9@gmail.com" class="contact-link">ktysizi9@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon-box"><i class="fa-solid fa-phone"></i></span>
+                            <div class="item-text">
+                                <span>Téléphone</span>
+                                <a href="tel:0141816002" class="contact-link">01 41 81 60 02</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon-box"><i class="fa-solid fa-location-dot"></i></span>
+                            <div class="item-text">
+                                <span>Localisation</span>
+                                <strong>Abidjan, Côte d'Ivoire & International (Remote)</strong>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon-box"><i class="fa-solid fa-clock"></i></span>
+                            <div class="item-text">
+                                <span>Disponibilité</span>
+                                <strong>Lundi - Vendredi, 9h00 - 18h00</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form-panel scroll-reveal">
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Votre nom <span class="required">*</span></label>
+                                <input type="text" id="name" name="name" placeholder="Ex: Jean Dupont" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Votre adresse e-mail <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="Ex: jean.dupont@company.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Sujet <span class="required">*</span></label>
+                            <select id="subject" name="subject" required>
+                                <option value="" disabled selected>Choisissez le service concerné...</option>
+                                <option value="application_mobile">Conception d'Application Mobile</option>
+                                <option value="application_web">Conception d'Application Web / SaaS</option>
+                                <option value="site_web">Création de Site Web / E-Commerce</option>
+                                <option value="logiciel">Logiciel d'Entreprise personnalisé</option>
+                                <option value="autre">Autre demande de projet</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Parlez-nous de votre projet <span class="required">*</span></label>
+                            <textarea id="message" name="message" rows="5" placeholder="Décrivez succinctement votre besoin, les fonctionnalités souhaitées..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                            <span class="btn-text">Envoyer le message</span>
+                            <span class="btn-icon"><i class="fa-solid fa-paper-plane"></i></span>
+                        </button>
+                    </form>
+
+                    <!-- Success / Error notification -->
+                    <div id="formFeedback" class="form-feedback hidden">
+                        <div class="feedback-card">
+                            <div class="feedback-icon"><i class="fa-solid fa-circle-check"></i></div>
+                            <h3>Message envoyé avec succès !</h3>
+                            <p>Merci pour votre intérêt. Nous vous avons également préparé un raccourci de messagerie direct pour nous écrire.</p>
+                            <a id="mailShortcut" href="#" class="btn btn-primary btn-sm">Ouvrir votre boîte mail</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top limit-width">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-cubes-stacked"></i></span>
+                    <span class="logo-text">Go<span class="gradient-text">Tech</span></span>
+                </a>
+                <p class="footer-desc">Solutions logicielles et applications web/mobiles premium pour propulser votre entreprise dans l'ère numérique.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Solutions</h4>
+                <ul>
+                    <li><a href="#solutions">Applications Mobiles</a></li>
+                    <li><a href="#solutions">Applications Web & SaaS</a></li>
+                    <li><a href="#solutions">Sites Vitrines & E-commerce</a></li>
+                    <li><a href="#solutions">Logiciels Professionnels</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#solutions">Solutions</a></li>
+                    <li><a href="#projets">Projets</a></li>
+                    <li><a href="#methodologie">Méthodologie</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Nous contacter</h4>
+                <p>N'hésitez pas à nous écrire directement pour toute demande de devis ou collaboration.</p>
+                <a href="mailto:ktysizi9@gmail.com" class="footer-email" style="display: flex; margin-bottom: 0.75rem;"><i class="fa-regular fa-envelope"></i> ktysizi9@gmail.com</a>
+                <a href="tel:0141816002" class="footer-email" style="display: flex;"><i class="fa-solid fa-phone"></i> 01 41 81 60 02</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom limit-width">
+            <p>&copy; 2026 GoTech. Tous droits réservés.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Politique de confidentialité</a>
+                <a href="#">Mentions légales</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
