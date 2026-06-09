@@ -425,7 +425,7 @@ img {
 
 .hero-title {
     font-family: var(--font-heading);
-    font-size: 4rem;
+    font-size: clamp(2.2rem, 6vw, 4rem);
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -1.5px;
@@ -564,7 +564,7 @@ img {
 
 .section-title {
     font-family: var(--font-heading);
-    font-size: 2.8rem;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -1px;
@@ -581,7 +581,7 @@ img {
    ========================================================================== */
 .solutions-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: 2.5rem;
 }
 
@@ -714,7 +714,7 @@ img {
 
 .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 2rem;
 }
 
@@ -949,7 +949,7 @@ img {
 
 .contact-info-panel h2 {
     font-family: var(--font-heading);
-    font-size: 2.6rem;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
     font-weight: 800;
     line-height: 1.25;
     margin-bottom: 1.5rem;
@@ -975,6 +975,10 @@ img {
     align-items: center;
 }
 
+.contact-item .item-text {
+    min-width: 0;
+}
+
 .icon-box {
     width: 55px;
     height: 55px;
@@ -986,6 +990,7 @@ img {
     justify-content: center;
     color: var(--accent);
     font-size: 1.4rem;
+    flex-shrink: 0;
 }
 
 .item-text span {
@@ -1000,6 +1005,8 @@ img {
 .item-text strong, .contact-link {
     font-size: 1.05rem;
     color: var(--text-primary);
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .contact-link:hover {
@@ -1475,6 +1482,12 @@ img {
     
     .card-body {
         padding: 1.25rem;
+    }
+    
+    .code-editor {
+        font-size: 0.8rem;
+        white-space: pre-wrap;
+        word-break: break-all;
     }
     
     .stats-wrapper {
