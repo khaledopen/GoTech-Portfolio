@@ -16,6 +16,21 @@
 </head>
 <body>
 
+    <!-- Animated mesh background -->
+    <div class="bg-mesh" aria-hidden="true">
+        <div class="mesh-blob blob-1"></div>
+        <div class="mesh-blob blob-2"></div>
+        <div class="mesh-blob blob-3"></div>
+        <div class="mesh-blob blob-4"></div>
+    </div>
+
+    <!-- Custom cursor -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-outline" aria-hidden="true"></div>
+
+    <!-- Scroll progress bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
     <!-- Back to top button -->
     <button id="backToTop" class="back-to-top" aria-label="Retour en haut">
         <i class="fa-solid fa-arrow-up"></i>
@@ -28,7 +43,7 @@
                 <span class="logo-icon"><i class="fa-solid fa-cubes-stacked"></i></span>
                 <span class="logo-text">Go<span class="gradient-text">Tech</span></span>
             </a>
-            
+
             <nav class="nav-menu" id="navMenu">
                 <ul>
                     <li><a href="#accueil" class="nav-link active">Accueil</a></li>
@@ -57,10 +72,11 @@
                 <div class="shape shape-1"></div>
                 <div class="shape shape-2"></div>
             </div>
-            
+
             <div class="hero-content limit-width">
                 <div class="hero-text-block">
                     <div class="hero-badge animate-fade-in">
+                        <span class="pulse-dot"></span>
                         <span class="badge-icon"><i class="fa-solid fa-bolt"></i></span>
                         <span class="badge-text">Votre Partenaire Technologique</span>
                     </div>
@@ -76,9 +92,13 @@
                         <a href="#projets" class="btn btn-outline"><i class="fa-solid fa-circle-play"></i> Découvrir nos projets</a>
                     </div>
                 </div>
-                
+
                 <div class="hero-visual animate-float">
-                    <div class="hero-glass-card">
+                    <div class="floating-chip chip-top">
+                        <i class="fa-solid fa-rocket"></i>
+                        <div><strong>50+</strong><span>Projets livrés</span></div>
+                    </div>
+                    <div class="hero-glass-card spotlight-card" data-tilt>
                         <div class="card-header">
                             <span class="dot red"></span>
                             <span class="dot yellow"></span>
@@ -88,8 +108,8 @@
                         <div class="card-body">
                             <pre class="code-editor"><code><span class="keyword">const</span> startup = <span class="string">"GoTech"</span>;
 <span class="keyword">const</span> services = [
-  <span class="string">"Mobile Apps"</span>, 
-  <span class="string">"Web Applications"</span>, 
+  <span class="string">"Mobile Apps"</span>,
+  <span class="string">"Web Applications"</span>,
   <span class="string">"Enterprise Software"</span>
 ];
 
@@ -101,8 +121,17 @@
 innovate(<span class="string">"Your Vision"</span>);</code></pre>
                         </div>
                     </div>
+                    <div class="floating-chip chip-bottom">
+                        <i class="fa-solid fa-face-smile"></i>
+                        <div><strong>99%</strong><span>Satisfaction client</span></div>
+                    </div>
                 </div>
             </div>
+
+            <a href="#solutions" class="scroll-cue" aria-label="Défiler vers le bas">
+                <span>Découvrir</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
         </section>
 
         <!-- Stats Section -->
@@ -137,7 +166,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
 
             <div class="solutions-grid limit-width">
                 <!-- Service 1: Mobile Apps -->
-                <div class="service-card scroll-reveal">
+                <div class="service-card scroll-reveal spotlight-card" data-tilt>
                     <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
                     <h3>Applications Mobiles</h3>
                     <p>Développement d'applications natives (iOS & Android) et hybrides (Flutter, React Native). Des interfaces fluides, interactives et conçues pour fidéliser vos utilisateurs.</p>
@@ -149,7 +178,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
                 </div>
 
                 <!-- Service 2: Web Apps -->
-                <div class="service-card scroll-reveal">
+                <div class="service-card scroll-reveal spotlight-card" data-tilt>
                     <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
                     <h3>Applications Web / SaaS</h3>
                     <p>Développement de plateformes web complexes et d'architectures SaaS. Des applications dynamiques, rapides, sécurisées et adaptées à de fortes charges.</p>
@@ -161,7 +190,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
                 </div>
 
                 <!-- Service 3: Sites Web -->
-                <div class="service-card scroll-reveal">
+                <div class="service-card scroll-reveal spotlight-card" data-tilt>
                     <div class="service-icon"><i class="fa-solid fa-globe"></i></div>
                     <h3>Sites Web & E-Commerce</h3>
                     <p>Création de sites vitrines haut de gamme et de plateformes e-commerce à forte conversion. Optimisés pour le SEO, le responsive design et l'expérience utilisateur.</p>
@@ -173,7 +202,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
                 </div>
 
                 <!-- Service 4: Logiciels d'Entreprise -->
-                <div class="service-card scroll-reveal">
+                <div class="service-card scroll-reveal spotlight-card" data-tilt>
                     <div class="service-icon"><i class="fa-solid fa-network-wired"></i></div>
                     <h3>Logiciels d'Entreprises</h3>
                     <p>Conception de solutions ERP/CRM, outils collaboratifs internes et logiciels d'automatisation des tâches pour optimiser les processus de votre entreprise.</p>
@@ -206,7 +235,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
             <div class="portfolio-grid limit-width">
                 <!-- Project 1: Mobile (PulseFit) -->
                 <div class="project-item scroll-reveal" data-category="mobile">
-                    <div class="project-card">
+                    <div class="project-card spotlight-card" data-tilt>
                         <div class="project-image-wrapper">
                             <img src="assets/images/mobile.png" alt="Application Mobile PulseFit" class="project-img">
                             <div class="project-overlay">
@@ -228,7 +257,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
 
                 <!-- Project 2: Web / E-Commerce (NovaCart) -->
                 <div class="project-item scroll-reveal" data-category="web">
-                    <div class="project-card">
+                    <div class="project-card spotlight-card" data-tilt>
                         <div class="project-image-wrapper">
                             <img src="assets/images/ecommerce.png" alt="Site Web NovaCart" class="project-img">
                             <div class="project-overlay">
@@ -250,7 +279,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
 
                 <!-- Project 3: Logiciels (ApexCRM) -->
                 <div class="project-item scroll-reveal" data-category="logiciel">
-                    <div class="project-card">
+                    <div class="project-card spotlight-card" data-tilt>
                         <div class="project-image-wrapper">
                             <img src="assets/images/dashboard.png" alt="Logiciel ApexCRM" class="project-img">
                             <div class="project-overlay">
@@ -272,7 +301,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
 
                 <!-- Project 4: Mobile (Ivoire Livraison) -->
                 <div class="project-item scroll-reveal" data-category="mobile">
-                    <div class="project-card">
+                    <div class="project-card spotlight-card" data-tilt>
                         <div class="project-image-wrapper">
                             <img src="assets/images/ivoire_livraison.png" alt="Application Ivoire Livraison" class="project-img">
                             <div class="project-overlay">
@@ -306,7 +335,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
                 <!-- Step 1 -->
                 <div class="timeline-item scroll-reveal reveal-left">
                     <div class="timeline-number">01</div>
-                    <div class="timeline-content">
+                    <div class="timeline-content spotlight-card">
                         <h3>Analyse & Cadrage</h3>
                         <p>Nous étudions en profondeur vos objectifs business et les besoins de vos utilisateurs pour rédiger un cahier des charges technique clair.</p>
                     </div>
@@ -315,7 +344,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
                 <!-- Step 2 -->
                 <div class="timeline-item scroll-reveal reveal-right">
                     <div class="timeline-number">02</div>
-                    <div class="timeline-content">
+                    <div class="timeline-content spotlight-card">
                         <h3>Design UX/UI</h3>
                         <p>Nos designers conçoivent des maquettes interactives et esthétiques (wireframes puis prototypes haute fidélité) pour valider l'expérience visuelle.</p>
                     </div>
@@ -324,7 +353,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
                 <!-- Step 3 -->
                 <div class="timeline-item scroll-reveal reveal-left">
                     <div class="timeline-number">03</div>
-                    <div class="timeline-content">
+                    <div class="timeline-content spotlight-card">
                         <h3>Développement & Tests</h3>
                         <p>Nos développeurs codent avec les technologies les plus robustes selon une méthodologie agile. Des tests continus sont effectués à chaque étape.</p>
                     </div>
@@ -333,7 +362,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
                 <!-- Step 4 -->
                 <div class="timeline-item scroll-reveal reveal-right">
                     <div class="timeline-number">04</div>
-                    <div class="timeline-content">
+                    <div class="timeline-content spotlight-card">
                         <h3>Déploiement & Suivi</h3>
                         <p>Nous lançons votre produit en ligne sur des serveurs sécurisés et assurons un accompagnement post-lancement (maintenance et optimisations).</p>
                     </div>
@@ -348,7 +377,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
                     <span class="section-subtitle">Parlons de vous</span>
                     <h2>Démarrons votre projet dès aujourd'hui</h2>
                     <p>Vous avez une idée ou un besoin précis ? Envoyez-nous un message. Notre équipe vous répondra sous 24h avec une proposition sur-mesure.</p>
-                    
+
                     <div class="contact-details">
                         <div class="contact-item">
                             <span class="icon-box"><i class="fa-solid fa-envelope"></i></span>
@@ -387,7 +416,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
                     </div>
                 </div>
 
-                <div class="contact-form-panel scroll-reveal">
+                <div class="contact-form-panel scroll-reveal spotlight-card">
                     <form id="contactForm" class="contact-form">
                         <div class="form-row">
                             <div class="form-group">
@@ -399,7 +428,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
                                 <input type="email" id="email" name="email" placeholder="Ex: jean.dupont@company.com" required>
                             </div>
                         </div>
-                        
+
                         <div class="form-group">
                             <label for="subject">Sujet <span class="required">*</span></label>
                             <select id="subject" name="subject" required>
@@ -447,7 +476,7 @@ innovate(<span class="string">"Your Vision"</span>);</code></pre>
                 </a>
                 <p class="footer-desc">Solutions logicielles et applications web/mobiles premium pour propulser votre entreprise dans l'ère numérique.</p>
             </div>
-            
+
             <div class="footer-links">
                 <h4>Solutions</h4>
                 <ul>

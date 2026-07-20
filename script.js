@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
        ========================================================================== */
     const header = document.querySelector('.navbar-container');
     const backToTopBtn = document.getElementById('backToTop');
+    const scrollProgress = document.getElementById('scrollProgress');
 
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
@@ -17,6 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
             backToTopBtn.classList.add('visible');
         } else {
             backToTopBtn.classList.remove('visible');
+        }
+
+        if (scrollProgress) {
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = scrollHeight > 0 ? (window.scrollY / scrollHeight) * 100 : 0;
+            scrollProgress.style.width = progress + '%';
         }
     });
 
@@ -263,6 +270,109 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.location.href = mailtoUrl;
 
             }, 1200);
+        });
+    }
+
+    /* ==========================================================================
+       8. POINTER-DRIVEN EFFECTS (cursor, spotlight, tilt, magnetic buttons)
+       Only enabled for precise pointers (mouse/trackpad) that don't prefer
+       reduced motion — skipped entirely on touch devices.
+       ========================================================================== */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+    if (hasFinePointer && !prefersReducedMotion) {
+
+        // --- Custom cursor ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        if (cursorDot && cursorOutline) {
+            document.body.classList.add('custom-cursor-active');
+
+            let outlineX = 0, outlineY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = e.clientX + 'px';
+                cursorDot.style.top = e.clientY + 'px';
+                outlineX = e.clientX;
+                outlineY = e.clientY;
+            });
+
+            const animateOutline = () => {
+                cursorOutline.style.left = outlineX + 'px';
+                cursorOutline.style.top = outlineY + 'px';
+                requestAnimationFrame(animateOutline);
+            };
+            requestAnimationFrame(animateOutline);
+
+            const hoverTargets = document.querySelectorAll('a, button, .service-card, .project-card, .filter-btn, input, select, textarea');
+            hoverTargets.forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+            });
+        }
+
+        // --- Spotlight glare that follows the cursor on glass cards ---
+        const spotlightCards = document.querySelectorAll('.spotlight-card');
+        spotlightCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+                card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+            });
+        });
+
+        // --- 3D tilt on hero card, service cards & project cards ---
+        const tiltElements = document.querySelectorAll('[data-tilt]');
+        tiltElements.forEach(el => {
+            const maxTilt = 8; // degrees
+
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const px = (e.clientX - rect.left) / rect.width;
+                const py = (e.clientY - rect.top) / rect.height;
+                const rotateY = (px - 0.5) * maxTilt * 2;
+                const rotateX = (0.5 - py) * maxTilt * 2;
+                el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.015)`;
+            });
+
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = '';
+            });
+        });
+
+        // --- Magnetic buttons ---
+        const magneticEls = document.querySelectorAll('.hero-ctas .btn, #submitBtn');
+        magneticEls.forEach(el => {
+            const strength = 0.35;
+
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = (e.clientX - rect.left - rect.width / 2) * strength;
+                const y = (e.clientY - rect.top - rect.height / 2) * strength;
+                el.style.transform = `translate(${x}px, ${y}px)`;
+            });
+
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = '';
+            });
+        });
+
+        // --- Mesh background & hero shapes parallax on scroll ---
+        // Parallax is applied to the wrapping containers (not the blobs/shapes
+        // themselves) since those already have their own CSS drift keyframes.
+        const bgMesh = document.querySelector('.bg-mesh');
+        const heroBgShapes = document.querySelector('.hero-bg-shapes');
+
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            if (bgMesh) {
+                bgMesh.style.transform = `translateY(${y * 0.08}px)`;
+            }
+            if (heroBgShapes) {
+                heroBgShapes.style.transform = `translateY(${y * 0.15}px)`;
+            }
         });
     }
 });
